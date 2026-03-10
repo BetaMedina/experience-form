@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PERFURE Piercing Corporal — Formulário em etapas
 
-## Getting Started
+Formulário de agendamento em etapas, pensado primeiro para celular. Feito com Next.js, React Hook Form, Zod, Tailwind CSS e Framer Motion.
 
-First, run the development server:
+## Rodar localmente
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Acesse [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Integração com Google Sheets
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Os envios do formulário vão para `/api/submit`, que encaminha os dados para uma Web App do Google Apps Script.
 
-## Learn More
+### 1. Criar o script
 
-To learn more about Next.js, take a look at the following resources:
+1. Crie uma nova [Planilha Google](https://sheets.google.com).
+2. **Extensões → Apps Script**. Substitua o código padrão pelo conteúdo de `scripts/Code.js` (ou use o script que está nessa pasta).
+3. Execute o script uma vez (no menu de funções, escolha **testarDoPost** e clique em Executar) e autorize o app.
+4. **Implantar → Nova implantação → Aplicativo da Web**:
+   - **Executar como:** Eu  
+   - **Quem tem acesso:** Qualquer pessoa  
+5. Copie a **URL do aplicativo da Web**.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 2. Configurar o projeto
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Crie `.env.local` na raiz do projeto:
 
-## Deploy on Vercel
+```env
+GOOGLE_SCRIPT_URL=https://script.google.com/macros/s/SEU_SCRIPT_ID/exec
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Reinicie o servidor de desenvolvimento. Os envios serão adicionados em uma aba chamada **Envios** (criada automaticamente com os cabeçalhos em português, se não existir).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Variáveis de ambiente
+
+| Variável | Descrição |
+|----------|-----------|
+| `GOOGLE_SCRIPT_URL` | URL da Web App do Google Apps Script (usada por `/api/submit`). |
+
+## Stack
+
+- **Next.js 16** (App Router)
+- **React Hook Form** + **Zod** (validação)
+- **Tailwind CSS**
+- **Framer Motion** (transições, botões, tela de sucesso)
+- **Lucide React** (ícones)
+
+## Build
+
+```bash
+npm run build
+npm start
+```
